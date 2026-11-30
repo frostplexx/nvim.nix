@@ -341,11 +341,11 @@
     "plugins-render-markdown": {
       "flake": false,
       "locked": {
-        "lastModified": 1794898926,
-        "narHash": "sha256-hOLbiYom9j3yVoSRPNWrfZ3rpa2vdJ3HxvFaV9Qw3Dc=",
+        "lastModified": 1796043318,
+        "narHash": "sha256-9PfCmFfrNrOD5OEDx0XFAaQ0WqCMJX9h6SVDa4lDb1I=",
         "owner": "MeanderingProgrammer",
         "repo": "render-markdown.nvim",
-        "rev": "a67f826164c38c836fc6060f32b275c4c43317a7",
+        "rev": "54380ca2a56c2b4d87e6225bcbd4acc9e2411392",
         "type": "github"
       },
       "original": {
