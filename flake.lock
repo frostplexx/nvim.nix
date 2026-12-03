@@ -175,11 +175,11 @@
     "plugins-copilot": {
       "flake": false,
       "locked": {
-        "lastModified": 1795702197,
-        "narHash": "sha256-nHoURCjFVs2Y7uWJaXvuXzCOw9hxYuH1E0lR3zwbo+Q=",
+        "lastModified": 1796310180,
+        "narHash": "sha256-X9ncsTJyy4NRZevePyxgNApXO3UuEfWxXt64nEm4Fxk=",
         "owner": "zbirenbaum",
         "repo": "copilot.lua",
-        "rev": "59403aefb11f2522217ac3926c9f262a2cf789d8",
+        "rev": "3ff6dea04cb514b4031430c5c7c9ab17c6f89e17",
         "type": "github"
       },
       "original": {
