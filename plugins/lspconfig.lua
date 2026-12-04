@@ -58,6 +58,12 @@ return {
       },
     })
 
+    -- lspconfig assigns filetypes that no plugin in this config defines.
+    vim.lsp.config("clangd", { filetypes = { "c", "cpp", "objc", "objcpp", "cuda" } })
+    vim.lsp.config("gopls", { filetypes = { "go", "gomod", "gowork" } })
+    vim.lsp.config("marksman", { filetypes = { "markdown" } })
+    vim.lsp.config("yamlls", { filetypes = { "yaml" } })
+
     vim.lsp.enable({
       "bashls",
       "clangd",

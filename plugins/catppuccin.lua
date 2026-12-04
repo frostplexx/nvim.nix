@@ -1,5 +1,7 @@
 return {
     lazy = false,
+    -- setup runs below, so the wrapper must not call it with empty options.
+    setup = false,
     after = function()
         require("catppuccin").setup({
             flavour = "mocha", -- latte, frappe, macchiato, mocha

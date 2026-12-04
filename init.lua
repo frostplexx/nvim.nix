@@ -1,6 +1,9 @@
 vim.loader.enable() -- <- bytecode caching
 require('lz.n')
 
+-- The wrapper loads this file through VIMINIT, so Neovim never sets $MYVIMRC.
+vim.env.MYVIMRC = debug.getinfo(1, 'S').source:sub(2)
+
 vim.g.mapleader = ' '
 vim.g.maplocalleader = ' '
 do
