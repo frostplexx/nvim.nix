@@ -27,6 +27,6 @@ return function()
     -- Git keymaps
     vim.keymap.set('n', '<leader>gb', "<cmd>vertical Git blame -- %<cr>", { desc = 'Git Blame' })
     vim.keymap.set('n', '<leader>gd', "<cmd>Git diff<cr>", { desc = 'Git Diff' })
-    vim.kemap.set('n', '<leader>gh', "<Cmd>lua MiniGit.show_at_cursor()<CR>", { desc = 'Git Show History' })
-    vim.kemap.set('n', '<leader>gl', "<Cmd>Git log --oneline<CR>", { desc = 'Git Log' })
+    vim.keymap.set('n', '<leader>gh', "<Cmd>lua MiniGit.show_at_cursor()<CR>", { desc = 'Git Show History' })
+    vim.keymap.set('n', '<leader>gl', "<Cmd>Git log --oneline<CR>", { desc = 'Git Log' })
 end
