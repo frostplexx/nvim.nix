@@ -16,7 +16,6 @@ return {
             dofile(config_dir .. "/plugins/mini/" .. name .. ".lua")()
         end
 
-
         setup("statusline")
         setup("starter")
         setup("statuscolumn")

@@ -45,9 +45,6 @@
       url = "github:echasnovski/mini.extra";
       flake = false;
     };
-    plugins-fff = {
-      url = "github:dmtrKovalenko/fff";
-    };
     plugins-lspconfig = {
       url = "github:neovim/nvim-lspconfig";
       flake = false;
@@ -62,10 +59,6 @@
     };
     plugins-friendly-snippets = {
       url = "github:rafamadriz/friendly-snippets";
-      flake = false;
-    };
-    plugins-render-markdown = {
-      url = "github:MeanderingProgrammer/render-markdown.nvim";
       flake = false;
     };
     plugins-nvim-lint = {
