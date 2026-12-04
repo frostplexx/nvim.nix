@@ -42,8 +42,6 @@ map("n", "<leader>db", function()
     require("mini.bufremove").delete(0, false)
 end, { desc = "Delete buffer" })
 
-
-
 map('n', '<C-n>', 'Qn', { desc = 'Add cursor at next match' })
 
 -- pi
