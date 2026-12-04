@@ -177,7 +177,7 @@ return {
     map("n", "<leader>gD", vim.lsp.buf.declaration, { desc = "Go to declaration" })
     map("n", "<leader>gd", vim.lsp.buf.definition, { desc = "Go to definition" })
     map("n", "<leader>gt", vim.lsp.buf.type_definition, { desc = "Go to type definition" })
-    map("n", "K", vim.lsp.buf.hover, { desc = "Hover" })
+    map("n", "K", vim.lsp.buf.hover, { desc = "Hover documentation" })
     map("n", "<leader>lk", vim.lsp.buf.signature_help, { desc = "Signature help" })
     map("n", "<leader>ls", function()
       require("mini.extra").pickers.lsp({ scope = "document_symbol" })
@@ -197,7 +197,7 @@ return {
     map("n", "[d", function()
       vim.diagnostic.jump({ count = -1, float = true })
     end, { desc = "Previous diagnostic" })
-    map("n", "<leader>cd", vim.diagnostic.open_float, { desc = "Diagnostic float" })
+    map("n", "<leader>cd", vim.diagnostic.open_float, { desc = "Show diagnostic" })
     map("n", "<leader>cr", vim.lsp.buf.rename, { desc = "Rename symbol" })
 
     map({ "n", "v" }, "<leader>lf", function()

@@ -84,9 +84,9 @@ return function()
     local map = vim.keymap.set
     map("n", "<leader>f", run, { desc = "Find files" })
     map("n", "<leader>F", function() pick.builtin.grep_live() end, { desc = "Live grep" })
-    map("n", "<leader>pb", function() pick.builtin.buffers() end, { desc = "Buffers" })
-    map("n", "<leader>ph", function() pick.builtin.help() end, { desc = "Help" })
+    map("n", "<leader>pb", function() pick.builtin.buffers() end, { desc = "Open buffers" })
+    map("n", "<leader>ph", function() pick.builtin.help() end, { desc = "Help tags" })
     map("n", "<leader>pk", function() require("mini.extra").pickers.keymaps() end, { desc = "Keymaps" })
     map("n", "<leader>pd", function() require("mini.extra").pickers.diagnostic() end, { desc = "Diagnostics" })
-    map("n", "<leader>ps", function() require("mini.extra").pickers.lsp({scope = "workspace_symbol_live"}) end, { desc = "Symbols" })
+    map("n", "<leader>ps", function() require("mini.extra").pickers.lsp({scope = "workspace_symbol_live"}) end, { desc = "Workspace symbols (live)" })
 end

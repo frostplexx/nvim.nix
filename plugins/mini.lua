@@ -24,6 +24,7 @@ return {
         setup("icons")
         setup("picker")
         setup("sessions")
+        setup("clue")
 
         -- Not needed for the first paint, so keep them off the startup path.
         vim.schedule(function()
