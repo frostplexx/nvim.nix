@@ -61,11 +61,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1796090349,
-        "narHash": "sha256-5srci57zsJ5GoJXaLjCpxTUI/D8FJTt+uDCcC4gMcC0=",
+        "lastModified": 1796122893,
+        "narHash": "sha256-yWdn0ZJynCd2MH6Phnh4CBRNBgvkEQt07eGAvPh0yQ8=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "478c8314389ef60a6286b825d8ab363ab62f73bd",
+        "rev": "0239e8531fa85b5e6c75eb4bac462c20a9aae230",
         "type": "github"
       },
       "original": {
@@ -190,11 +190,11 @@
     "plugins-mini": {
       "flake": false,
       "locked": {
-        "lastModified": 1796387669,
-        "narHash": "sha256-r52OvbJV375EY2P5h16QrefMBPsCLSR4Rle03puEt9k=",
+        "lastModified": 1796479650,
+        "narHash": "sha256-q22tUaHHTRuEqJEUllSTt0hetRE1G6V7xZRUBvcQMGA=",
         "owner": "echasnovski",
         "repo": "mini.nvim",
-        "rev": "41f859362ec0a777e7510cb9e9540c1baa3b171a",
+        "rev": "0c217d265e70fa769ddd4f86d2d147134ed315a4",
         "type": "github"
       },
       "original": {
@@ -286,11 +286,11 @@
     "plugins-yazi": {
       "flake": false,
       "locked": {
-        "lastModified": 1796465357,
-        "narHash": "sha256-rcb2pAnt164xpAlXnttgNgB2xignYc94D4i2JB7z4BE=",
+        "lastModified": 1796478186,
+        "narHash": "sha256-X8RQDw0woszBK6Q/4om2Lj7Ivf+BRSrATF5wEbnkKMQ=",
         "owner": "mikavilpas",
         "repo": "yazi.nvim",
-        "rev": "74f4d61cd65467baf5e99f20f741271cfb827125",
+        "rev": "806bdbf6f98baf1dde8a4aa42c97a430f8ff63ce",
         "type": "github"
       },
       "original": {
