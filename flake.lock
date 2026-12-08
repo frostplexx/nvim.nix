@@ -286,11 +286,11 @@
     "plugins-yazi": {
       "flake": false,
       "locked": {
-        "lastModified": 1796660068,
-        "narHash": "sha256-aTolvS5cXp2v9wfvXSbJX8zWFW/Ab1DYD57zJA00NP4=",
+        "lastModified": 1796723764,
+        "narHash": "sha256-Z3mCrU1XalpTcSG76Xv/MPml3ohp1L2k1CPWMapCS2c=",
         "owner": "mikavilpas",
         "repo": "yazi.nvim",
-        "rev": "6bac6f9547c0b73bb8888c1bd86f1f697fde3098",
+        "rev": "8872a9cf14acd10c852b97b2d39a0d679aaa4a8e",
         "type": "github"
       },
       "original": {
@@ -327,11 +327,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796515603,
-        "narHash": "sha256-rRhyS2CChFzN92stuexJ88aUs2oYT/7KVMqiwCQHZqM=",
+        "lastModified": 1796728926,
+        "narHash": "sha256-0prVQM1fEStnxrBCAERG3LbcqnL9bqAspq660bJvx48=",
         "owner": "nix-community",
         "repo": "nix-wrapper-modules",
-        "rev": "acb68df0aab906f1200454e76e7ee0d2447d071a",
+        "rev": "04fdf55b4aaadff729e506ad4ead2809afb6ab96",
         "type": "github"
       },
       "original": {
