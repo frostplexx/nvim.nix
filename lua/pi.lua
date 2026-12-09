@@ -6,7 +6,9 @@ local t = "com.superlogical.terminal"
 
 -- Returns the block running pi, skipping the one Neovim runs in.
 local function find_pi()
-    for _, b in ipairs(rex.session.list_blocks {}.blocks) do
+    local listing = rex.session.list_blocks {}
+    local blocks = (listing and listing.blocks) or {}
+    for _, b in ipairs(blocks) do
         if b.creator_name == t and b.block_id ~= vim.env.REX_BLOCK then
             local p = rex.block.call(t, "process", { block_id = b.block_id })
             local fg = p and p.foreground

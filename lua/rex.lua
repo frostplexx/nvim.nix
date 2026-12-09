@@ -3,13 +3,44 @@
 local M = {}
 
 local bin = vim.env.REX_BIN or "rex"
-local session_id = vim.env.REX_SESSION
 local block_id = vim.env.REX_BLOCK
+
+local cached_session_id
+
+-- Rex stopped setting REX_SESSION, so ask the CLI which session holds our block.
+local function session_id()
+    if cached_session_id then
+        return cached_session_id
+    end
+    local env = vim.env.REX_SESSION
+    if env and env:find("^session:") then
+        cached_session_id = env
+        return cached_session_id
+    end
+    if not block_id or block_id == "" then
+        return nil
+    end
+    local ok, proc = pcall(vim.system, { bin, "block", "inspect", block_id, "--json" }, { text = true })
+    if not ok then
+        return nil
+    end
+    local res = proc:wait(10000)
+    if res.code ~= 0 then
+        return nil
+    end
+    local good, decoded = pcall(vim.json.decode, res.stdout or "")
+    if not good or type(decoded) ~= "table" or type(decoded.session_id) ~= "string" then
+        return nil
+    end
+    cached_session_id = decoded.session_id
+    return cached_session_id
+end
 
 local function invoke(method, args)
     local cmd = { bin, "api", "call" }
-    if session_id and session_id ~= "" then
-        vim.list_extend(cmd, { "-s", session_id })
+    local sid = session_id()
+    if sid then
+        vim.list_extend(cmd, { "-s", sid })
     end
     vim.list_extend(cmd, { method, vim.json.encode(args or {}) })
 
@@ -35,7 +66,11 @@ end
 M.session = setmetatable({}, {
     __index = function(_, name)
         return function(args)
-            return invoke("session." .. name, vim.tbl_extend("force", { session_id = session_id }, args or {}))
+            local a = vim.deepcopy(args or {})
+            if a.session_id == nil then
+                a.session_id = session_id()
+            end
+            return invoke("session." .. name, a)
         end
     end,
 })
