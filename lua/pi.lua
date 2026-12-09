@@ -95,8 +95,39 @@ local function submit(prefix)
     end)
 end
 
+-- Returns the current or last visual mode: "v", "V", or blockwise.
+local function visual_kind()
+    local m = vim.fn.mode()
+    if m == "s" then
+        return "v"
+    elseif m == "S" then
+        return "V"
+    elseif m == "\19" then
+        return "\22"
+    elseif m == "v" or m == "V" or m == "\22" then
+        return m
+    end
+    return vim.fn.visualmode()
+end
+
+-- Returns the selected text. Leaves visual mode so '< and '> are set.
+local function get_selection()
+    local kind = visual_kind()
+    local esc = vim.api.nvim_replace_termcodes("<Esc>", true, false, true)
+    vim.api.nvim_feedkeys(esc, "nx", false)
+    if kind == "" or vim.fn.line("'<") == 0 or vim.fn.line("'>") == 0 then
+        return nil
+    end
+    local region = vim.fn.getregion(vim.fn.getpos("'<"), vim.fn.getpos("'>"), { type = kind })
+    return table.concat(region, "\n")
+end
+
 function M.send_selected_text()
-    submit(vim.fn.getreg('"'))
+    local selection = get_selection()
+    if selection == nil or selection == "" then
+        return vim.notify("No selection", vim.log.levels.WARN)
+    end
+    submit(selection .. "\n\n in @" .. vim.fn.expand('%:p'))
 end
 
 function M.send_buffer()
