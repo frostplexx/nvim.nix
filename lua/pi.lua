@@ -88,7 +88,7 @@ local function submit(prefix)
         end
         local text = prompt
         if prefix and prefix ~= "" then
-            text = prefix .. "\n" .. prompt
+            text = prefix .. "\n\nPrompt: " .. prompt
         end
         -- "\r" is Enter and submits the message.
         send_text(text .. "\r")
