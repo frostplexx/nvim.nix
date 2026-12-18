@@ -44,19 +44,19 @@ end, { desc = "Delete buffer" })
 
 map('n', '<C-n>', 'Qn', { desc = 'Add cursor at next match' })
 
--- pi
+-- pi / opencode
 map("n", "<leader>cb", function()
-    require("pi").send_buffer()
-end, { desc = "Send buffer to pi" })
+    require("agent").send_buffer()
+end, { desc = "Send buffer to pi/opencode" })
 
 
 map("v", "<leader>cs", function()
-    require("pi").send_selected_text()
-end, { desc = "Send selection to pi" })
+    require("agent").send_selected_text()
+end, { desc = "Send selection to pi/opencode" })
 
 
 map("v", "<leader>cp", function()
-    require("pi").talk_to_pi()
-end, { desc = "Open prompt to pi" })
+    require("agent").talk_to_agent()
+end, { desc = "Open prompt to pi/opencode" })
 
 

@@ -32,7 +32,7 @@ return function()
 
         clues = {
             -- <Leader> mapping groups
-            { mode = 'n', keys = '<Leader>c', desc = '+Code / Pi' },
+            { mode = 'n', keys = '<Leader>c', desc = '+Code / Agent' },
             { mode = 'n', keys = '<Leader>d', desc = '+Buffer' },
             { mode = 'n', keys = '<Leader>g', desc = '+Git / Goto' },
             { mode = 'n', keys = '<Leader>l', desc = '+LSP' },

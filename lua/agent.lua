@@ -4,15 +4,35 @@ local M = {}
 
 local t = "com.superlogical.terminal"
 
--- Returns the block running pi, skipping the one Neovim runs in.
-local function find_pi()
+local agents = { "pi", "opencode" }
+
+local function basename(path)
+    if type(path) ~= "string" then
+        return nil
+    end
+    return path:match("([^/\\]+)$")
+end
+
+local function agent_name(proc)
+    if not proc then
+        return nil
+    end
+    for _, name in ipairs(agents) do
+        if proc.name == name or basename(proc.argv0) == name or basename(proc.script) == name then
+            return name
+        end
+    end
+end
+
+-- Returns the block running pi or opencode, skipping the one Neovim runs in.
+local function find_agent()
     local listing = rex.session.list_blocks {}
     local blocks = (listing and listing.blocks) or {}
     for _, b in ipairs(blocks) do
         if b.creator_name == t and b.block_id ~= vim.env.REX_BLOCK then
             local p = rex.block.call(t, "process", { block_id = b.block_id })
             local fg = p and p.foreground
-            if fg and (fg.name == "pi" or fg.argv0 == "pi") then
+            if agent_name(fg) then
                 return b.block_id
             end
         end
@@ -20,11 +40,11 @@ local function find_pi()
 end
 
 local function send_text(text)
-    local pi_block = find_pi()
-    if not pi_block then
-        return vim.notify("Pi is not running", vim.log.levels.WARN)
+    local agent_block = find_agent()
+    if not agent_block then
+        return vim.notify("Pi or opencode is not running", vim.log.levels.WARN)
     end
-    return rex.block.call(t, "write", { block_id = pi_block, data = text })
+    return rex.block.call(t, "write", { block_id = agent_block, data = text })
 end
 
 -- Opens a float.
@@ -66,7 +86,7 @@ local function prompt_buffer(on_confirm)
     vim.keymap.set({ "n", "i" }, "<C-s>", function()
         local lines = vim.api.nvim_buf_get_lines(buf, 0, -1, false)
         finish(table.concat(lines, "\n"))
-    end, { buffer = buf, desc = "Send prompt to pi" })
+    end, { buffer = buf, desc = "Send prompt to agent" })
 
     vim.keymap.set({ "n", "i" }, "<Esc>", function()
         finish(nil)
@@ -134,8 +154,10 @@ function M.send_buffer()
     submit("@" .. vim.fn.expand('%:p'))
 end
 
-function M.talk_to_pi()
+function M.talk_to_agent()
     submit(nil)
 end
+
+M.talk_to_pi = M.talk_to_agent
 
 return M

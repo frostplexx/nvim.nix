@@ -31,5 +31,5 @@ end
 require('options')
 require('ui')
 require('keymaps')
-require('pi')
+require('agent')
 require('autocommands')
