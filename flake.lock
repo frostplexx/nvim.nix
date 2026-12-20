@@ -174,11 +174,11 @@
     "plugins-lzn": {
       "flake": false,
       "locked": {
-        "lastModified": 1797210127,
-        "narHash": "sha256-WQlRVHUT5PNX0MaQRT0c4oXWb81ZVACXVQGE6Y7X6yg=",
+        "lastModified": 1797741502,
+        "narHash": "sha256-xn+sHmKiK5E3lqKm8EIPTGR+8Rgt3QlyagZDU5bfIWQ=",
         "owner": "lumen-oss",
         "repo": "lz.n",
-        "rev": "21f53dc92baea7875cc4b6dd4e63a265e38b47d4",
+        "rev": "a1cc287fd5b099c3fc48e7a1f906f40db171af50",
         "type": "github"
       },
       "original": {
