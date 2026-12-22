@@ -11,10 +11,12 @@ return {
         end
 
         setup("statusline")
+        setup("notify")
         setup("starter")
         setup("statuscolumn")
         setup("indentscope")
         setup("icons")
+        setup("input")
         setup("picker")
         setup("sessions")
         setup("clue")

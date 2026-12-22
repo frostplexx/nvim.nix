@@ -60,8 +60,6 @@ return {
       "yamlls",
     })
 
-    require("lsp_progress").setup()
-
     vim.diagnostic.config({
       signs = {
         text = {

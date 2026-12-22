@@ -11,15 +11,7 @@ return function()
                     signs = { ERROR = "󰅙", WARN = "", INFO = "", HINT = "󰌵" },
                 })
 
-                local clients       = vim.lsp.get_clients({ bufnr = 0 })
-                local lsp           = ""
-                if #clients > 0 then
-                    local names = {}
-                    for _, client in ipairs(clients) do
-                        names[#names + 1] = client.name
-                    end
-                    lsp = "  [" .. table.concat(names, ", ") .. "]"
-                end
+                local lsp = MiniStatusline.section_lsp({ trunc_width = 75, icon = "" })
 
                 local search        = MiniStatusline.section_searchcount({ trunc_width = 75 })
 
