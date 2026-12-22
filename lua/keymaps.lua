@@ -24,6 +24,7 @@ map("t", "<C-l>", "<C-\\><C-N><C-w>l", { desc = "Terminal: right window" })
 map("n", "U", "<C-r>", { desc = "Redo" })
 map("n", "yc", "yygccp", { desc = "Duplicate line and comment first", remap = true })
 map("n", "<Esc>", "<cmd>nohlsearch<cr>", { desc = "Clear search highlight", silent = true })
+map("n", "<leader>n", "<cmd>messages<cr>", { desc = "Notification history" })
 map("n", "<C-u>", "<C-u>zz", { desc = "Scroll up and center" })
 map("n", "<C-d>", "<C-d>zz", { desc = "Scroll down and center" })
 

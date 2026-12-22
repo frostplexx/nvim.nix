@@ -1,12 +1,6 @@
 return {
     lazy = false,
     setup = false,
-    runtimePackages = {
-        "git",
-        "fortune",
-        "ripgrep",
-        "fd",
-    },
     after = function()
         local config_dir = vim.fn.stdpath("config")
         local nix_config_dir = _G.nixInfo and _G.nixInfo(nil, "settings", "config_directory")
@@ -17,10 +11,12 @@ return {
         end
 
         setup("statusline")
+        setup("notify")
         setup("starter")
         setup("statuscolumn")
         setup("indentscope")
         setup("icons")
+        setup("input")
         setup("picker")
         setup("sessions")
         setup("clue")
