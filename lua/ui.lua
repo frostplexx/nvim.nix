@@ -26,8 +26,6 @@ messages.set_pos = function(target, focus)
   end
 end
 
-vim.keymap.set('n', '<leader>n', '<cmd>messages<cr>', { desc = 'Notification history' })
-
 -- Interface
 vim.o.cursorline = true
 vim.o.list = true

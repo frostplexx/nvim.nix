@@ -2,7 +2,7 @@ local rex = require("rex")
 
 local M = {}
 
-local t = "com.superlogical.terminal"
+local terminal_app_id = "com.superlogical.terminal"
 
 local agents = { "pi", "opencode" }
 
@@ -29,8 +29,8 @@ local function find_agent()
     local listing = rex.session.list_blocks {}
     local blocks = (listing and listing.blocks) or {}
     for _, b in ipairs(blocks) do
-        if b.creator_name == t and b.block_id ~= vim.env.REX_BLOCK then
-            local p = rex.block.call(t, "process", { block_id = b.block_id })
+        if b.creator_name == terminal_app_id and b.block_id ~= vim.env.REX_BLOCK then
+            local p = rex.block.call(terminal_app_id, "process", { block_id = b.block_id })
             local fg = p and p.foreground
             if agent_name(fg) then
                 return b.block_id
@@ -44,10 +44,10 @@ local function send_text(text)
     if not agent_block then
         return vim.notify("Pi or opencode is not running", vim.log.levels.WARN)
     end
-    return rex.block.call(t, "write", { block_id = agent_block, data = text })
+    return rex.block.call(terminal_app_id, "write", { block_id = agent_block, data = text })
 end
 
--- Opens a float.
+-- Opens a float. on_confirm gets nil when the user cancels.
 local function prompt_buffer(on_confirm)
     local buf = vim.api.nvim_create_buf(false, true)
     vim.bo[buf].buftype = "nofile"
@@ -95,14 +95,9 @@ local function prompt_buffer(on_confirm)
     vim.cmd("startinsert")
 end
 
--- on_confirm gets nil when the user cancels.
-local function ask_prompt(on_confirm)
-    return prompt_buffer(on_confirm)
-end
-
 -- Sends prefix, then the prompt. A cancelled prompt sends nothing.
 local function submit(prefix)
-    ask_prompt(function(prompt)
+    prompt_buffer(function(prompt)
         if prompt == nil then
             return
         end
@@ -157,7 +152,5 @@ end
 function M.talk_to_agent()
     submit(nil)
 end
-
-M.talk_to_pi = M.talk_to_agent
 
 return M

@@ -30,6 +30,7 @@ end
 
 require('options')
 require('ui')
+require('highlights')
 require('keymaps')
 require('agent')
 require('autocommands')

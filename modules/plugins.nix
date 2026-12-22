@@ -1,13 +1,9 @@
-{ config, lib, inputs, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 let
   pluginDir = ../plugins;
   pluginFiles = builtins.readDir pluginDir;
 
-  inputPluginNames = lib.pipe inputs [
-    builtins.attrNames
-    (builtins.filter (name: lib.hasPrefix "plugins-" name && (inputs.${name}._type or null) != "flake"))
-    (map (name: lib.removePrefix "plugins-" name))
-  ];
+  inputPluginNames = builtins.attrNames config.nvim-lib.neovimPlugins;
 
   luaPluginNames = lib.pipe pluginFiles [
     builtins.attrNames
@@ -74,28 +70,62 @@ let
       data = pkgs.vimPlugins.blink-lib;
       lazy = false;
     };
-    fff = {
-      pname = "fff";
-      data = inputs.plugins-fff.packages.${pkgs.stdenv.hostPlatform.system}.fff-nvim;
-    };
   };
 
-  # Restricted parser: only a top-level `runtimePackages = { "a", "b" }`
-  # with no nested tables or braces in the list.
-  parseRuntimePackages =
-    content:
-    let
-      flat = lib.replaceStrings [ "\n" "\r" ] [ " " " " ] content;
-      match = builtins.match ".*runtimePackages[ \t]*=[ \t]*[{]([^}]*)[}].*" flat;
-      tokens =
-        if match == null then
-          [ ]
-        else
-          lib.filter (token: builtins.isString token && token != "") (
-            builtins.split "[,\" \t]+" (builtins.head match)
-          );
-    in
-    map (name: lib.getAttrFromPath (lib.splitString "." name) pkgs) tokens;
+  runtimePackageNames = {
+    lspconfig = [
+      "bash-language-server"
+      "cargo"
+      "clang-tools"
+      "fish-lsp"
+      "go"
+      "gopls"
+      "just-lsp"
+      "lua-language-server"
+      "marksman"
+      "nixd"
+      "nixfmt"
+      "pyright"
+      "rust-analyzer"
+      "rustc"
+      "rustfmt"
+      "typescript-language-server"
+      "vscode-css-languageserver"
+      "vscode-html-languageserver"
+      "vscode-json-languageserver"
+      "yaml-language-server"
+    ];
+    mini = [
+      "git"
+      "fortune"
+      "ripgrep"
+      "fd"
+    ];
+    nvim-lint = [
+      "deadnix"
+      "eslint"
+      "fish"
+      "golangci-lint"
+      "jq"
+      "markdownlint-cli"
+      "ruff"
+      "selene"
+      "shellcheck"
+      "statix"
+      "yamllint"
+    ];
+    # The health check requires the CLI, though the parsers come from nix.
+    treesitter = [
+      "tree-sitter"
+    ];
+    yazi = [
+      "yazi"
+    ];
+  };
+
+  packagesFor =
+    names:
+    map (name: lib.getAttrFromPath (lib.splitString "." name) pkgs) names;
 
   registrationFor =
     name: lua: /* lua */ ''
@@ -105,7 +135,6 @@ let
       ${lua}
         end)(pname)
         spec[1] = pname
-        spec.runtimePackages = nil
         local user_after = spec.after
         local setup = spec.setup
         spec.setup = nil
@@ -141,15 +170,14 @@ let
     name:
     let
       override = specOverrides.${name} or { };
-      lua = luaFor name;
-      runtimePkgs = if lua == null then [ ] else parseRuntimePackages lua;
+      runtimePkgs = packagesFor (runtimePackageNames.${name} or [ ]);
     in
     {
       data = override.data or config.nvim-lib.neovimPlugins.${name};
       lazy = true;
     }
     // lib.optionalAttrs (runtimePkgs != [ ]) { inherit runtimePkgs; }
-    // (specOverrides.${name} or { });
+    // override;
 in
 {
   config.specs = lib.genAttrs pluginNames mkSpec // {

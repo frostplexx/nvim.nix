@@ -1,19 +1,6 @@
 return {
   lazy = false,
   setup = false,
-  runtimePackages = {
-    "deadnix",
-    "eslint",
-    "fish",
-    "golangci-lint",
-    "jq",
-    "markdownlint-cli",
-    "ruff",
-    "selene",
-    "shellcheck",
-    "statix",
-    "yamllint",
-  },
   after = function()
     require("lint").linters_by_ft = {
       bash = { "shellcheck" },

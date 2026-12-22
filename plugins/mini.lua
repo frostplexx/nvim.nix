@@ -1,12 +1,6 @@
 return {
     lazy = false,
     setup = false,
-    runtimePackages = {
-        "git",
-        "fortune",
-        "ripgrep",
-        "fd",
-    },
     after = function()
         local config_dir = vim.fn.stdpath("config")
         local nix_config_dir = _G.nixInfo and _G.nixInfo(nil, "settings", "config_directory")
