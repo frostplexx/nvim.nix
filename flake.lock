@@ -190,11 +190,11 @@
     "plugins-mini": {
       "flake": false,
       "locked": {
-        "lastModified": 1797588249,
-        "narHash": "sha256-3RbpRiHCWggRyUjLs1Up7cGtQa3zoVMYBfMZejBcRCg=",
+        "lastModified": 1797933246,
+        "narHash": "sha256-V58CeVrcHvz8KE/T7RclIz/gcqk2R+3ZNLKCvbcAuWs=",
         "owner": "echasnovski",
         "repo": "mini.nvim",
-        "rev": "e94284c2a9f0aeda0b3f84c2f60b34b871e07ac7",
+        "rev": "0ba9b9911720938f22d7c0bbdd6fd116888f6ddd",
         "type": "github"
       },
       "original": {
@@ -270,11 +270,11 @@
     "plugins-smart-splits-backend-rex": {
       "flake": false,
       "locked": {
-        "lastModified": 1795607110,
-        "narHash": "sha256-KgASAyevidE9TTMMjnynQlVen79GS6DCZ1UijrhhWi8=",
+        "lastModified": 1797942007,
+        "narHash": "sha256-X4wrp1HjZ5L6g33OWuS8K/Qt4Ime26eLzun2CTp+91U=",
         "owner": "rawnly",
         "repo": "smart-splits-backend-rex",
-        "rev": "13950be0566162a54d8e5225dadf6de2399e2ea4",
+        "rev": "f399be039a08f1d52cb958c07d4052b0253ba2a8",
         "type": "github"
       },
       "original": {
