@@ -270,11 +270,11 @@
     "plugins-smart-splits-backend-rex": {
       "flake": false,
       "locked": {
-        "lastModified": 1797942007,
-        "narHash": "sha256-X4wrp1HjZ5L6g33OWuS8K/Qt4Ime26eLzun2CTp+91U=",
+        "lastModified": 1798041791,
+        "narHash": "sha256-omTdKesWZbTK/qE6lICM0s67+/xMGe5iehu/MZKWvqo=",
         "owner": "rawnly",
         "repo": "smart-splits-backend-rex",
-        "rev": "f399be039a08f1d52cb958c07d4052b0253ba2a8",
+        "rev": "66b483d6b04adddc0dc6341adb81396c64e8f1d5",
         "type": "github"
       },
       "original": {
