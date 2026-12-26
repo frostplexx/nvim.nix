@@ -123,9 +123,19 @@ let
     ];
   };
 
+  # nixd calls ParseCommandLineOptions with the pre-LLVM-23 argument order.
+  packageOverrides = {
+    nixd = pkgs.nixd.overrideAttrs (old: {
+      patches = (old.patches or [ ]) ++ [ ../patches/nixd-llvm23.patch ];
+    });
+  };
+
   packagesFor =
     names:
-    map (name: lib.getAttrFromPath (lib.splitString "." name) pkgs) names;
+    map (
+      name:
+      packageOverrides.${name} or (lib.getAttrFromPath (lib.splitString "." name) pkgs)
+    ) names;
 
   registrationFor =
     name: lua: /* lua */ ''

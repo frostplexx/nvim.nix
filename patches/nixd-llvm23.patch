@@ -1,0 +1,27 @@
+LLVM 23 added a vfs::FileSystem* parameter to ParseCommandLineOptions before
+the environment variable argument, breaking nixd's call sites.
+
+diff --git a/tools/nixd-attrset-eval.cpp b/tools/nixd-attrset-eval.cpp
+--- a/tools/nixd-attrset-eval.cpp
++++ b/tools/nixd-attrset-eval.cpp
+@@ -59,7 +59,7 @@
+ 
+   HideUnrelatedOptions(Catogories);
+   ParseCommandLineOptions(Argc, Argv, "nixd nixpkgs evaluator", nullptr,
+-                          "NIXD_NIXPKGS_EVAL_FLAGS");
++                          nullptr, "NIXD_NIXPKGS_EVAL_FLAGS");
+ 
+   if (LitTest) {
+     InputStyle = JSONStreamStyle::LitTest;
+diff --git a/tools/nixd.cpp b/tools/nixd.cpp
+--- a/tools/nixd.cpp
++++ b/tools/nixd.cpp
+@@ -58,7 +58,7 @@
+ 
+   HideUnrelatedOptions(NixdCatogories);
+   ParseCommandLineOptions(argc, argv, "nixd language server", nullptr,
+-                          "NIXD_FLAGS");
++                          nullptr, "NIXD_FLAGS");
+ 
+   if (LitTest) {
+     InputStyle = JSONStreamStyle::LitTest;
