@@ -190,11 +190,11 @@
     "plugins-mini": {
       "flake": false,
       "locked": {
-        "lastModified": 1798205397,
-        "narHash": "sha256-2/1tUmYmMz2J0dxLU9Hw7RQ/63AMxOvd4wv8armKWU0=",
+        "lastModified": 1798477844,
+        "narHash": "sha256-W79HD7fx8ICBSUtoPwlKIOQowuWY0swhQBY4mU27vCI=",
         "owner": "echasnovski",
         "repo": "mini.nvim",
-        "rev": "017e1379c5a2670f4556de5354c2b8598976cb5e",
+        "rev": "f04658187acbcb5f43adda6660ae0cb34b3a02fa",
         "type": "github"
       },
       "original": {
