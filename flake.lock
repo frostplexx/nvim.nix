@@ -286,11 +286,11 @@
     "plugins-yazi": {
       "flake": false,
       "locked": {
-        "lastModified": 1798432686,
-        "narHash": "sha256-a+VDH3+lSj3HQvP82CHW/MCFUNQ34ZUmSBOJ9mS6iI4=",
+        "lastModified": 1798466591,
+        "narHash": "sha256-IkIzsn10d7rMgAALF9AFYLi4mRLDLpVmVpSnj3x45uk=",
         "owner": "mikavilpas",
         "repo": "yazi.nvim",
-        "rev": "1a94b0c0e4545ba58e878e1474d7f25f565a9ed9",
+        "rev": "b6a00995e708ce2eb3c4369887093d12f9481735",
         "type": "github"
       },
       "original": {
